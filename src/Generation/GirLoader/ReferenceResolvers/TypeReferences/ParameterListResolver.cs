@@ -14,8 +14,8 @@ internal static class ParameterListResolver
         //Ignore variadic arguments as those don't need to be resolved
         var typeReferences = parameterList.SingleParameters
             .Select(x => x.AnyTypeReferenceOrVarArgs)
-            .Where(x => x.IsT0)
-            .Select(x => x.AsT0);
+            .Where(x => x is AnyTypeReference)
+            .Select(x => x.AsAnyTypeReference());
 
         resolver.ResolveTypeReferences(typeReferences, repository);
     }

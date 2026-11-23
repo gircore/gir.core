@@ -23,8 +23,8 @@ internal static class Parameter
         if (parameter.Name != "error")
             return false;
 
-        if (parameter.AnyTypeReferenceOrVarArgs.TryPickT0(out var anyTypeReference, out _)
-            && anyTypeReference.TryPickT0(out var typeReference, out _)
+        if (parameter.AnyTypeReferenceOrVarArgs.TryPickAnyTypeReference(out var anyTypeReference)
+            && anyTypeReference.Value.TryPickTypeReference(out var typeReference)
             && typeReference.Type is GirModel.Record record)
         {
             return Record.IsGLibError(record);

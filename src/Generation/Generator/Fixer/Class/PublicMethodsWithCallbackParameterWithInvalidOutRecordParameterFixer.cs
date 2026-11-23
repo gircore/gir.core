@@ -11,11 +11,11 @@ internal class PublicMethodsWithCallbackParameterWithInvalidOutRecordParameterFi
     {
         foreach (var method in @class.Methods)
         {
-            var parameter = method.Parameters.FirstOrDefault(x => x.AnyTypeReferenceOrVarArgs.TryPickT0(out var anyTypeReference, out _)
-                                                                  && anyTypeReference.TryPickT0(out var typeReference, out _)
+            var parameter = method.Parameters.FirstOrDefault(x => x.AnyTypeReferenceOrVarArgs.TryPickAnyTypeReference(out var anyTypeReference)
+                                                                  && anyTypeReference.Value.TryPickTypeReference(out var typeReference)
                                                                   && typeReference.Type is GirModel.Callback c
-                                                                  && c.Parameters.Any(y => y.Direction == GirModel.Direction.Out && y.AnyTypeReferenceOrVarArgs.TryPickT0(out var anyTypeReference2, out _)
-                                                                  && anyTypeReference2.TryPickT0(out var typeReference2, out _)
+                                                                  && c.Parameters.Any(y => y.Direction == GirModel.Direction.Out && y.AnyTypeReferenceOrVarArgs.TryPickAnyTypeReference(out var anyTypeReference2)
+                                                                  && anyTypeReference2.Value.TryPickTypeReference(out var typeReference2)
                                                                   && typeReference2.Type is GirModel.Record));
 
             if (parameter is null)

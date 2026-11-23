@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GirModel;
 
 namespace Generator.Renderer.Public;
 
@@ -51,10 +52,10 @@ internal static class ParameterToNativeExpression
 
             foreach (var converter in Converter)
             {
-                if (parameter.Parameter.AnyTypeReferenceOrVarArgs.IsT1)
+                if (parameter.Parameter.AnyTypeReferenceOrVarArgs is VarArgs)
                     throw new Exception("Variadic parameters are not yet supported");
 
-                if (converter.Supports(parameter.Parameter.AnyTypeReferenceOrVarArgs.AsT0))
+                if (converter.Supports(parameter.Parameter.AnyTypeReferenceOrVarArgs.AsAnyTypeReference))
                 {
                     converter.Initialize(parameter, parameterToNativeDatas);
                     converterFound = true;

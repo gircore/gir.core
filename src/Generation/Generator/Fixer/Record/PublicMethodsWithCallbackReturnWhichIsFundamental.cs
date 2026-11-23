@@ -11,10 +11,10 @@ internal class PublicMethodsWithCallbackReturnWhichIsFundamental : Fixer<GirMode
             try
             {
                 var parameter = method.Parameters.FirstOrDefault(x =>
-                    x.AnyTypeReferenceOrVarArgs.TryPickT0(out var anyTypeReference, out _)
-                    && anyTypeReference.TryPickT0(out var typeReference, out _)
+                    x.AnyTypeReferenceOrVarArgs.TryPickAnyTypeReference(out var anyTypeReference)
+                    && anyTypeReference.Value.TryPickTypeReference(out var typeReference)
                     && typeReference.Type is GirModel.Callback callback
-                    && callback.ReturnType.AnyTypeReference.TryPickT0(out var typeReference2, out _)
+                    && callback.ReturnType.AnyTypeReference.TryPickTypeReference(out var typeReference2)
                     && typeReference2.Type is GirModel.Class { Fundamental: true }
                 );
 

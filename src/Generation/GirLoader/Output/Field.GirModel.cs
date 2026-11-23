@@ -18,7 +18,7 @@ public partial class Field : GirModel.Field
             if (Callback is not null)
                 return Callback;
 
-            return AnyTypeReference.Match(GirModel.AnyTypeReference.From, GirModel.AnyTypeReference.From);
+            return AnyTypeReference.ToGirModel();
         }
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GirModel;
 
 namespace Generator.Renderer.Public;
 
@@ -39,11 +40,11 @@ internal static class ParameterRenderer
 
     public static ParameterTypeData Render(GirModel.Parameter parameter)
     {
-        if (parameter.AnyTypeReferenceOrVarArgs.IsT1)
+        if (parameter.AnyTypeReferenceOrVarArgs is VarArgs)
             throw new System.Exception($"Public parameter \"{parameter.Name}\" of type {parameter.AnyTypeReferenceOrVarArgs} can not be rendered as variadic parameters are not supported");
 
         foreach (var converter in converters)
-            if (converter.Supports(parameter.AnyTypeReferenceOrVarArgs.AsT0))
+            if (converter.Supports(parameter.AnyTypeReferenceOrVarArgs.AsAnyTypeReference))
                 return converter.Create(parameter);
 
         throw new System.Exception($"Public parameter \"{parameter.Name}\" of type {parameter.AnyTypeReferenceOrVarArgs} can not be rendered");

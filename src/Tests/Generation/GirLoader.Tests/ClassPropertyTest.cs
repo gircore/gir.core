@@ -138,7 +138,7 @@ public class ClassPropertyTest
 
         property.AnyTypeReference.CTypeReference!.IsPointer.Should().Be(isPointer);
 
-        var type = property.AnyTypeReference.AsT0.Type;
+        var type = property.AnyTypeReference.AsTypeReference.Type;
         type.Should().BeAssignableTo(resultType);
         type.Should().BeAssignableTo<Output.PrimitiveValueType>();
     }
@@ -151,7 +151,7 @@ public class ClassPropertyTest
     public void PropertyShouldBeString(string ctype, string name, System.Type type)
     {
         var property = GetLoadedProperty(ctype, name);
-        property.AnyTypeReference.AsT0.Type.Should().BeOfType(type);
-        property.AnyTypeReference.AsT0.Type.Should().BeAssignableTo<Output.String>();
+        property.AnyTypeReference.AsTypeReference.Type.Should().BeOfType(type);
+        property.AnyTypeReference.AsTypeReference.Type.Should().BeAssignableTo<Output.String>();
     }
 }
