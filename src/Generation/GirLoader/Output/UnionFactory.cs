@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using OneOf.Types;
 
 namespace GirLoader.Output;
 

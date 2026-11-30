@@ -1,15 +1,20 @@
 namespace GirLoader.Output;
 
-public class AnyTypeReference : OneOf.OneOfBase<TypeReference, ArrayTypeReference>, TypeIdentifier
+public union AnyTypeReference(TypeReference, ArrayTypeReference)
 {
-    private AnyTypeReference(OneOf.OneOf<TypeReference, ArrayTypeReference> input) : base(input) { }
-
-    public static AnyTypeReference From(TypeReference typeReference) => new(OneOf.OneOf<TypeReference, ArrayTypeReference>.FromT0(typeReference));
-    public static AnyTypeReference From(ArrayTypeReference arrayTypeReference) => new(OneOf.OneOf<TypeReference, ArrayTypeReference>.FromT1(arrayTypeReference));
-
+    public static AnyTypeReference From(TypeReference typeReference) => typeReference;
     public CTypeReference? CTypeReference => ((TypeIdentifier) Value).CTypeReference;
     public SymbolNameReference? SymbolNameReference => ((TypeIdentifier) Value).SymbolNameReference;
 
-    public static implicit operator AnyTypeReference(TypeReference typeReference) => From(typeReference);
-    public static implicit operator AnyTypeReference(ArrayTypeReference arrayTypeReference) => From(arrayTypeReference);
+    public TypeReference AsTypeReference => (TypeReference) Value;
+    public ArrayTypeReference AsArrayTypeReference => (ArrayTypeReference) Value;
+
+    public GirModel.AnyTypeReference ToGirModel()
+    {
+        return this switch
+        {
+            TypeReference a => (GirModel.AnyTypeReference) a,
+            ArrayTypeReference a => (GirModel.AnyTypeReference) a,
+        };
+    }
 }

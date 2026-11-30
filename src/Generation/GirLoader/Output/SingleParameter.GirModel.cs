@@ -5,23 +5,23 @@ public partial class SingleParameter : GirModel.Parameter
     string GirModel.Parameter.Name => Name;
     int? GirModel.Parameter.Closure => ClosureIndex;
     int? GirModel.Parameter.Destroy => DestroyIndex;
-    bool GirModel.Parameter.IsPointer => AnyTypeReferenceOrVarArgs.Match(
-        anyTypeReference => anyTypeReference.CTypeReference?.IsPointer ?? false,
-        varargs => false
-    );
-    bool GirModel.Parameter.IsConst => AnyTypeReferenceOrVarArgs.Match(
-        anyTypeReference => anyTypeReference.CTypeReference?.IsConst ?? false,
-        varargs => false
-    );
-    bool GirModel.Parameter.IsVolatile => AnyTypeReferenceOrVarArgs.Match(
-        anyTypeReference => anyTypeReference.CTypeReference?.IsVolatile ?? false,
-        varargs => false
-    );
+    bool GirModel.Parameter.IsPointer => AnyTypeReferenceOrVarArgs switch
+    {
+        AnyTypeReference anyTypeReference => anyTypeReference.CTypeReference?.IsPointer ?? false,
+        _ => false
+    };
+    bool GirModel.Parameter.IsConst => AnyTypeReferenceOrVarArgs switch
+    {
+        AnyTypeReference anyTypeReference => anyTypeReference.CTypeReference?.IsConst ?? false,
+        _ => false
+    };
+    bool GirModel.Parameter.IsVolatile => AnyTypeReferenceOrVarArgs switch
+    {
+        AnyTypeReference anyTypeReference => anyTypeReference.CTypeReference?.IsVolatile ?? false,
+        _ => false
+    };
 
-    OneOf.OneOf<GirModel.AnyTypeReference, GirModel.VarArgs> GirModel.Parameter.AnyTypeReferenceOrVarArgs => AnyTypeReferenceOrVarArgs.Match<OneOf.OneOf<GirModel.AnyTypeReference, GirModel.VarArgs>>(
-        anyTypeReference => anyTypeReference.Match(GirModel.AnyTypeReference.From, GirModel.AnyTypeReference.From),
-        varargs => varargs
-    );
+    GirModel.AnyTypeReferenceOrVarArgs GirModel.Parameter.AnyTypeReferenceOrVarArgs => AnyTypeReferenceOrVarArgs.ToGirModel();
     GirModel.Direction GirModel.Parameter.Direction => Direction.ToGirModel();
     GirModel.Transfer GirModel.Parameter.Transfer => Transfer.ToGirModel();
     GirModel.Scope? GirModel.Parameter.Scope => CallbackScope.ToGirModel();

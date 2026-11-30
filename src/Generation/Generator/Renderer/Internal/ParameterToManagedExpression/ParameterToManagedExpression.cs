@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GirModel;
 
 namespace Generator.Renderer.Internal;
 
@@ -45,10 +46,10 @@ internal static class ParameterToManagedExpression
 
             foreach (var converter in Converter)
             {
-                if (parameter.Parameter.AnyTypeReferenceOrVarArgs.IsT1)
+                if (parameter.Parameter.AnyTypeReferenceOrVarArgs is VarArgs)
                     throw new Exception("Can't convert to managed: Variadic parameters are not yet supported");
 
-                if (converter.Supports(parameter.Parameter.AnyTypeReferenceOrVarArgs.AsT0))
+                if (converter.Supports(parameter.Parameter.AnyTypeReferenceOrVarArgs.AsAnyTypeReference))
                 {
                     converter.Initialize(parameter, parameterToManagedDatas);
                     converterFound = true;

@@ -15,7 +15,7 @@ internal class ForeignTypedRecordArray : ToNativeParameterConverter
         switch (parameterData.Parameter)
         {
             case { Direction: GirModel.Direction.In }
-                when parameterData.Parameter.AnyTypeReferenceOrVarArgs.AsT0.AsT1.Length is not null:
+                when parameterData.Parameter.AnyTypeReferenceOrVarArgs.AsAnyTypeReference.AsArrayTypeReference.Length is not null:
                 Span(parameterData, parameters);
                 break;
             case { Direction: GirModel.Direction.In }:
@@ -51,9 +51,9 @@ internal class ForeignTypedRecordArray : ToNativeParameterConverter
         parameter.SetExpression(() => $"var {nativeVariableName} = new Span<IntPtr>({nullable}{parameterName}" +
                                       $".Select(record => record.Handle.DangerousGetHandle()).ToArray());");
 
-        var lengthIndex = parameter.Parameter.AnyTypeReferenceOrVarArgs.AsT0.AsT1.Length ?? throw new Exception("Length missing");
+        var lengthIndex = parameter.Parameter.AnyTypeReferenceOrVarArgs.AsAnyTypeReference.AsArrayTypeReference.Length ?? throw new Exception("Length missing");
         var lengthParameter = allParameters.ElementAt(lengthIndex);
-        var lengthParameterType = Model.Type.GetName(lengthParameter.Parameter.AnyTypeReferenceOrVarArgs.AsT0.AsT0.Type);
+        var lengthParameterType = Model.Type.GetName(lengthParameter.Parameter.AnyTypeReferenceOrVarArgs.AsAnyTypeReference.AsTypeReference.Type);
 
         switch (lengthParameter.Parameter.Direction)
         {
