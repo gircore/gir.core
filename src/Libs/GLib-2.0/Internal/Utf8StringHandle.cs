@@ -18,7 +18,9 @@ public abstract class NullableUtf8StringHandle : SafeHandle
     /// <returns>A string containing the handle data or null.</returns>
     public string? ConvertToString()
     {
-        return Marshal.PtrToStringUTF8(handle);
+        var str = Marshal.PtrToStringUTF8(handle);
+        GC.KeepAlive(this); //Keep SafeHandle alive until the managed string is created
+        return str;
     }
 }
 
@@ -94,7 +96,9 @@ public abstract class NonNullableUtf8StringHandle : SafeHandle
         if (IsInvalid)
             throw new NullHandleException($"{nameof(NonNullableUtf8StringHandle)} should not have a null handle");
 
-        return Marshal.PtrToStringUTF8(handle)!;
+        var str = Marshal.PtrToStringUTF8(handle)!;
+        GC.KeepAlive(this); //Keep SafeHandle alive until the managed string is created
+        return str;
     }
 }
 
