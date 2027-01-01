@@ -40,18 +40,19 @@ The upcoming features and releases can be checked out in the [milestones](https:
 
 | Library                                   | Description                                            |
 |-------------------------------------------|--------------------------------------------------------|
-| [GTK-4.0][Gtk4Nuget]                      | UI-Toolkit                                             |
-| [Libadwaita-1][LibadwaitaNuget]           | Building blocks for modern GNOME applications          |
-| [GStreamer-1.0][GstNuget]                 | Multimedia Framework                                   |
-| [Cairo-1.0][CairoNuget]                   | Graphics Library                                       |
-| [Pango-1.0][PangoNuget]                   | Font/Text Library                                      |
-| [Gio-2.0][GioNuget]                       | Library for high level application functionality       |
+| [Cairo-1.0][CairoNuget]                   | Graphics Library                                       | |
 | [GdkPixbuf-2.0][GdkPixbufNuget]           | Image loading in various formats                       |
-| [WebKit-6.0][WebKitNuget]                 | Browser engine (Linux only)                            |
-| [JavaScriptCore-6.0][JavaScriptCoreNuget] | JavaScript engine for WebKit (Linux only)              |
+| [Geoclue-2.0][GeoclueNuget]           | Image loading in various formats (Linux only)          |
+| [Gio-2.0][GioNuget]                       | Library for high level application functionality       |
+| [GStreamer-1.0][GstNuget]                 | Multimedia Framework                                   |
+| [GTK-4.0][Gtk4Nuget]                      | UI-Toolkit                                             |
 | [GtkSource-5][GtkSourceNuget]             | Extends a Gtk.TextView to be like a source code editor |
-| [Secret-1][SecretNuget]                   | Access to the system keyring via libsecret             |
+| [JavaScriptCore-6.0][JavaScriptCoreNuget] | JavaScript engine for WebKit (Linux only)              |
+| [Libadwaita-1][LibadwaitaNuget]           | Building blocks for modern GNOME applications          |
+| [Pango-1.0][PangoNuget]                   | Font/Text Library                                      |
 | [Rsvg-2.0][RsvgNuget]                     | SVG rendering library                                  |
+| [Secret-1][SecretNuget]                   | Access to the system keyring via libsecret             |
+| [WebKit-6.0][WebKitNuget]                 | Browser engine (Linux only)                            |
 
 
 ## Get Involved
@@ -102,6 +103,7 @@ The code in the library folder is not complete because most of the code is gener
 [GdkPixbuf]: https://gitlab.gnome.org/GNOME/gdk-pixbuf/
 [GirCoreNuget]: https://www.nuget.org/profiles/GirCore/
 [Gtk4Nuget]: https://www.nuget.org/packages/GirCore.Gtk-4.0/
+[GeoclueNuget]: https://www.nuget.org/packages/GirCore.Geoclue-2.0/
 [GstNuget]: https://www.nuget.org/packages/GirCore.Gst-1.0/
 [CairoNuget]: https://www.nuget.org/packages/GirCore.Cairo-1.0/
 [PangoNuget]: https://www.nuget.org/packages/GirCore.Pango-1.0/
